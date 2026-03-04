@@ -1,6 +1,8 @@
 import java.util.Iterator;
 import java.util.Stack;
 import java.util.NoSuchElementException;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * This class extends RedBlackTree into a tree that supports iterating over the values it
@@ -93,5 +95,70 @@ public class RBTreeIterable<T extends Comparable<T>>
 
             return result;
         }
+    }
+
+    /**
+     * Tests iterator traversal on integers without bounds.
+     */
+    @Test
+    public void testIntegerIterator() {
+
+        RBTreeIterable<Integer> tree = new RBTreeIterable<>();
+
+        tree.insert(10);
+        tree.insert(5);
+        tree.insert(20);
+        tree.insert(15);
+
+        Iterator<Integer> it = tree.iterator();
+
+        assertEquals(5, it.next());
+        assertEquals(10, it.next());
+        assertEquals(15, it.next());
+        assertEquals(20, it.next());
+    }
+
+    /**
+     * Tests iterator with a minimum bound.
+     */
+    @Test
+    public void testIteratorMinBound() {
+
+        RBTreeIterable<Integer> tree = new RBTreeIterable<>();
+
+        tree.insert(10);
+        tree.insert(5);
+        tree.insert(20);
+        tree.insert(15);
+
+        tree.setIteratorMin(10);
+
+        Iterator<Integer> it = tree.iterator();
+
+        assertEquals(10, it.next());
+        assertEquals(15, it.next());
+        assertEquals(20, it.next());
+    }
+
+    /**
+     * Tests iterator with both minimum and maximum bounds.
+     */
+    @Test
+    public void testIteratorMinMaxBound() {
+
+        RBTreeIterable<Integer> tree = new RBTreeIterable<>();
+
+        tree.insert(10);
+        tree.insert(5);
+        tree.insert(20);
+        tree.insert(15);
+
+        tree.setIteratorMin(10);
+        tree.setIteratorMax(15);
+
+        Iterator<Integer> it = tree.iterator();
+
+        assertEquals(10, it.next());
+        assertEquals(15, it.next());
     }
 }
